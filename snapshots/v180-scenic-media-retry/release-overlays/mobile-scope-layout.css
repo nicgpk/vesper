@@ -1,0 +1,21 @@
+/* Keep all five study scopes visible without introducing horizontal swipes. */
+@media (max-width:680px) {
+ .exact-gallery-shell .exact-discovery-row .exact-scopes {
+  grid-template-columns: minmax(44px,1fr) minmax(44px,.82fr) minmax(44px,1.29fr) minmax(44px,1.58fr) minmax(44px,.94fr);
+ }
+ .exact-gallery-shell .exact-discovery-row .exact-scopes button {
+  padding-inline:2px;
+  overflow-wrap:anywhere;
+ }
+}
+@media (max-width:375px) {
+ .exact-gallery-shell .exact-discovery-row .exact-scopes {
+  grid-template-columns:repeat(6,minmax(0,1fr));
+ }
+ .exact-gallery-shell .exact-discovery-row .exact-scopes button {grid-column:span 2}
+ .exact-gallery-shell .exact-discovery-row .exact-scopes button:nth-last-child(-n+2) {grid-column:span 3}
+}
+
+@media (min-width:681px) and (max-width:1040px) {
+ .exact-gallery-shell .exact-scopes button {min-block-size:44px}
+}

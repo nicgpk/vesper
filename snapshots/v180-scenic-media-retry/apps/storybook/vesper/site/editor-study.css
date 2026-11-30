@@ -1,0 +1,22 @@
+/* Keep each native formatter visible without a sideways scroll. */
+.vesper-note-study{gap:16px;min-inline-size:0;container:note-study / inline-size}
+.vesper-note-study [aria-label="Formatting actions"]{min-inline-size:0;inline-size:100%;flex-wrap:wrap;overflow:visible;row-gap:4px}
+.vesper-note-study [aria-label="Formatting actions"]>[role="separator"]{align-self:center;block-size:20px}
+.vesper-note-study [role="toolbar"]{min-inline-size:0;flex-wrap:wrap}
+.vesper-note-study .vesper-note-rendered{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--color-border-emphasized);border-radius:var(--radius-element,8px);min-inline-size:0}
+.vesper-note-study .vesper-note-rendered h4{margin:0;color:var(--color-text-secondary);font-size:12px;font-weight:600}
+.vesper-note-study .vesper-note-rendered p{margin-block:0;overflow-wrap:anywhere}
+.vesper-note-study .vesper-note-status:empty{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.vesper-note-study .vesper-note-status{margin:0;font-size:13px}
+@container note-study (max-width:315px){
+ .vesper-note-study [aria-label="Formatting actions"]>button{min-block-size:44px;min-inline-size:36px}
+ .vesper-note-study [aria-label="Formatting actions"]>[role="separator"]{display:none}
+ .vesper-note-study [aria-label="Formatting actions"]>div:has(button){flex:0 1 140px;min-inline-size:0}
+ .vesper-note-study [aria-label="Formatting actions"]>div:has(button) button{min-block-size:44px}
+}
+
+
+
+@container note-study (max-width:235px){.vesper-note-study [aria-label="Formatting actions"]>button[aria-label="Undo"],.vesper-note-study [aria-label="Formatting actions"]>button[aria-label="Redo"]{inline-size:34px;min-inline-size:34px}}
+
+@container note-study (max-width:315px){.vesper-note-study [aria-label="Formatting actions"]{column-gap:1px}.vesper-note-study [aria-label="Formatting actions"]>button{inline-size:40px;min-inline-size:40px}}

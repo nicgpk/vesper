@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: MIT */
+.fd-study{display:grid;gap:16px;width:min(100%,840px);min-width:0;margin-inline:auto}
+.fd-scene{margin:0;isolation:isolate;position:relative;aspect-ratio:3/2;border-radius:12px;overflow:hidden;background:#202428}
+.fd-scene>svg{display:block;width:100%;height:100%}
+.fd-plane{transition:opacity 160ms ease-out}
+.fd-markers{position:absolute;inset:0;pointer-events:none}
+.fd-markers button{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;color:white;pointer-events:auto;cursor:pointer;border-radius:50%}
+.fd-markers button span{width:28px;height:28px;display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums;font-weight:700;background:#15191df2;box-sizing:border-box;border:1px solid #f2f5f9;border-radius:50%}
+.fd-markers button[aria-pressed=true] span{color:#15191d;background:#f2f5f9;border:2px solid #15191d;outline:1px solid #f2f5f9;outline-offset:2px}
+.fd-markers button:focus-visible{outline:2px solid #fff;outline-offset:-3px;box-shadow:inset 0 0 0 5px #15191d}
+.fd-unavailable{position:absolute;inset:0;display:grid;place-items:center;color:white}
+.fd-controls{display:grid;gap:4px;min-width:0}
+.fd-reading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}
+.fd-reading output{font-weight:400;text-align:end}
+.fd-controls input[type=range]{width:100%;min-height:44px;padding:0;margin:0;accent-color:var(--fd-accent,auto)}
+.fd-controls input[type=range]:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
+.fd-stops{display:flex;flex-wrap:wrap;gap:6px}
+.fd-stops button{min-height:44px;max-width:100%}
+:root .exact-gallery-shell[data-art] .demo-stage.is-detail[data-study=focus-depth]::before{display:none}
+:root .exact-gallery-shell[data-art] .demo-stage.is-detail[data-study=focus-depth] .demo-content{max-inline-size:900px;width:100%}
+.fd-stops button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){:root .exact-gallery-shell[data-art] .demo-stage.is-detail[data-study=focus-depth]{padding:8px}}
+@media (prefers-reduced-motion:reduce){.fd-plane{transition:none}}
+@media (forced-colors:active){
+ .fd-markers button span{background:Canvas;color:CanvasText;border-color:CanvasText;forced-color-adjust:none}
+ .fd-markers button[aria-pressed=true] span{background:Highlight;color:HighlightText;border-color:Canvas;outline-color:Highlight}
+ .fd-markers button:focus-visible{outline-color:Highlight}
+}
+

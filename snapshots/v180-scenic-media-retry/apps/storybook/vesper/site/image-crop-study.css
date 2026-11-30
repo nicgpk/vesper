@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: MIT */
+.exact-gallery-shell .demo-stage[data-study="image-crop"] .demo-content{width:100%;max-width:920px}
+.exact-gallery-shell .demo-stage[data-study="image-crop"]::before{display:none}
+.ic-study{container-type:inline-size;display:grid;grid-template-areas:"source" "outputs" "controls";gap:var(--study-group-gap,12px);width:100%;min-width:0;color:var(--color-text-primary)}
+.ic-editor{grid-area:source;min-width:0}
+.ic-outputs{grid-area:outputs;min-width:0}
+.ic-controls{grid-area:controls}
+.ic-heading{display:flex;justify-content:space-between;margin:0 0 8px}
+.ic-heading>div{display:grid;gap:2px}
+.ic-heading strong{font-size:1rem;font-weight:650}
+.ic-heading span{font-size:.8125rem;color:var(--color-text-secondary)}
+.ic-photo{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:3/2;width:100%;border-radius:var(--radius-element,12px);background:var(--color-background-card);cursor:crosshair;touch-action:pan-y}
+.ic-photo img,.ic-cropped img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;user-select:none;pointer-events:none}
+.ic-photo[data-failed="true"] img{visibility:hidden}
+.ic-frame{position:absolute;pointer-events:none;border:2px solid white;box-shadow:0 0 0 2000px rgb(7 17 21 / .34),inset 0 0 0 1px rgb(7 17 21 / .76);box-sizing:border-box}
+.ic-point{position:absolute;display:grid;place-items:center;z-index:1;width:44px;height:44px;padding:0;translate:-50% -50%;appearance:none;border:0;border-radius:50%;background:none;color:white;cursor:grab;touch-action:none}
+.ic-point:active{cursor:grabbing}
+.ic-point svg{display:block;box-sizing:content-box;padding:3px;background:#15352f;border:1px solid white;border-radius:50%;box-shadow:0 2px 4px #0007;pointer-events:none}
+.ic-previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:8px;min-width:0}
+.ic-output{display:grid;gap:6px;min-width:0;min-height:44px;text-align:start;color:inherit;font:inherit;border:1px solid transparent;border-radius:var(--radius-element,12px);padding:4px;background:transparent;cursor:pointer}
+.ic-output[aria-pressed="true"]{border-color:var(--color-text-primary);background:var(--color-background-card)}
+.ic-output:focus-visible,.ic-point:focus-visible,.ic-axis input:focus-visible{outline:2px solid var(--color-text-primary);outline-offset:2px}
+.ic-output:disabled{cursor:default}
+.ic-cropped{display:block;position:relative;overflow:hidden;border-radius:calc(var(--radius-element,12px) - 4px);width:100%;background:var(--color-background-card)}
+.ic-format{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1px 6px;padding-inline:2px;font-size:.75rem;line-height:1.3}
+.ic-format span{font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+.ic-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:8px 12px;padding-top:4px}
+.ic-controls button{min-height:44px}
+.ic-axis{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 4px;min-width:0;font-size:.8125rem}
+.ic-axis output{font-variant-numeric:tabular-nums;color:var(--color-text-secondary)}
+.ic-axis input{grid-column:1/-1;width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--color-text-primary)}
+.ic-failure{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px}
+@container (min-width:740px){
+ .ic-study>*{min-width:0}
+}
+@media(min-width:1120px){
+ .detail-preview .ic-study{grid-template-areas:"source outputs" "controls outputs";grid-template-columns:minmax(0,2fr) minmax(260px,1fr);grid-template-rows:min-content 1fr;gap:14px 22px;align-items:start}
+ .detail-preview .ic-previews{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .detail-preview .ic-output[data-format="wide"]{grid-column:1/-1}
+}
+@container (max-width:360px){
+ .ic-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ic-controls>button{justify-self:start}
+}
+@media(forced-colors:active){
+ .ic-frame{border-color:Highlight;forced-color-adjust:none}
+ .ic-output[aria-pressed="true"]{border-color:Highlight}
+ .ic-point svg{forced-color-adjust:none}
+}
+
+
