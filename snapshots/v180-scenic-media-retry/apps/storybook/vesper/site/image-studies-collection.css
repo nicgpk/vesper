@@ -1,0 +1,19 @@
+/* Equal optical weight for photography pairs; preserve document order. */
+@media (min-width: 1000px) {
+ .exact-gallery-shell .exact-grid[data-image-studies] {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  column-gap: 20px;
+  row-gap: 28px;
+ }
+ .exact-gallery-shell .exact-grid[data-image-studies] > .exact-tile {grid-column: auto; min-inline-size: 0;}
+ .exact-grid[data-image-studies] .exact-tile > .demo-stage,
+ .exact-grid[data-image-studies] .exact-deferred > .demo-stage {
+  block-size: auto;
+  min-block-size: 320px;
+ }
+}
+
+.exact-gallery-shell .exact-grid[data-image-studies] .demo-stage[data-study="slider"] .demo-content {
+ max-width: var(--gallery-wide-content);
+ width: 100%;
+}
